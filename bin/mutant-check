@@ -1597,7 +1597,7 @@ def _main_locked(a, ap, worktree, gdir):
     if not base:
         ap.error("no --base and the worktree's remote is in no client's project.json")
 
-    diff = git(worktree, "diff", "--unified=0", f"{base}...HEAD")
+    diff = git(worktree, "-c", "core.quotePath=false", "diff", "--unified=0", f"{base}...HEAD")
     all_ranges = changed_ranges(diff)
     changed_paths = list(all_ranges)
     source_ranges = {p: r for p, r in all_ranges.items() if is_source(p) or is_python(p, worktree)}
