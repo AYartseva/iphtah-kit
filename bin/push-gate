@@ -394,9 +394,10 @@ def pre_push_main(argv):
     try:
         judged = pre_push_judge(os.getcwd(), sys.stdin.read().splitlines(), os.environ, notices)
     except Exception as e:
-        print(f"push-gate (pre-push): could not judge this push ({type(e).__name__}); push NOT checked.",
+        print(f"push-gate (pre-push): could not judge this push ({type(e).__name__}); push BLOCKED.",
               file=sys.stderr)
-        return 0
+        _log("push-gate", "refuse", ["git_pre_push", "internal_error"], "internal_error", "pre_push_fail_closed")
+        return 1
     if judged is None:
         for line in dict.fromkeys(notices):
             print(line, file=sys.stderr)
